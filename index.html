@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Pro Visual Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0e;
+            --card-bg: #15151e;
+            --input-bg: #21212c;
+            --text-color: #ffffff;
+            --accent-red: #e10600;
+        }
+
+        body {
+            font-family: 'Titillium Web', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; padding: 20px;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 20px; border-radius: 12px;
+            display: flex; flex-wrap: wrap; gap: 15px;
+            justify-content: center; margin-bottom: 30px;
+            border-top: 4px solid var(--accent-red);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 5px; }
+        label { font-size: 0.75em; color: #888; text-transform: uppercase; font-weight: bold; }
+
+        select, button {
+            padding: 10px; border-radius: 5px; border: 1px solid #333;
+            background: var(--input-bg); color: white; cursor: pointer;
+            font-family: inherit;
+        }
+
+        button { 
+            background: var(--accent-red); border: none; font-weight: bold; 
+            padding: 10px 30px; transition: 0.3s;
+        }
+        button:hover { background: #ff1e1e; transform: translateY(-2px); }
+        button:disabled { background: #555; cursor: not-allowed; }
+
+        .grid-container {
+            display: grid; gap: 10px; max-width: 900px; margin: 0 auto;
+        }
+
+        .driver-card {
+            background: var(--card-bg); border-radius: 10px;
+            display: flex; align-items: center; padding: 10px 20px;
+            border-left: 5px solid #444; animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .pos { font-size: 1.8em; font-weight: 900; width: 50px; color: #444; }
+
+        .img-container {
+            width: 70px; height: 70px; margin-right: 20px;
+            border-radius: 50%; overflow: hidden;
+            background: #222; border: 2px solid #333; flex-shrink: 0;
+        }
+
+        .driver-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .info { flex-grow: 1; }
+        .d-name { font-size: 1.2em; font-weight: bold; }
+        .t-name { font-size: 0.8em; color: #aaa; text-transform: uppercase; }
+
+        .timing { text-align: right; font-family: 'Courier New', monospace; }
+        .main-time { font-weight: bold; color: #fff; font-size: 1.1em; }
+        .gap { color: var(--accent-red); font-size: 0.85em; font-weight: bold; }
+
+        #loader { text-align: center; font-size: 1.2em; margin: 20px; display: none; color: #888; }
+        .gap { 
+        color: #00ff41; /* Verde stile matrix/timing per il distacco */
+        font-size: 0.85em; 
+        font-weight: bold; 
+        letter-spacing: 0.5px;
+        }
+    .main-time {
+        font-size: 1.1em;
+        color: #fff;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <div class="control-group">
+            <label>Anno</label>
+            <select id="yearSelect"></select>
+        </div>
+        <div class="control-group">
+            <label>Gran Premio</label>
+            <select id="raceSelect"></select>
+        </div>
+        <div class="control-group">
+            <label>Sessione</label>
+            <select id="sessionSelect">
+                <option value="results">Gara</option>
+                <option value="qualifying">Qualifiche</option>
+            </select>
+        </div>
+        <button id="btnLoad">CERCA</button>
+    </div>
+
+    <div id="loader">🏎️ Caricamento dati e foto...</div>
+    <div id="results-grid" class="grid-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
